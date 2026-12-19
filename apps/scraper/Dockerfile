@@ -16,7 +16,14 @@ RUN npx turbo run build --filter=@kavach/scraper
 
 FROM node:22-alpine AS runner
 WORKDIR /app
-RUN apk add --no-cache openssl git
+RUN apk add --no-cache openssl git \
+    && addgroup -g 10001 kavach \
+    && adduser -u 10001 -G kavach -s /bin/sh -D kavach \
+    && mkdir -p /repos \
+    && chown kavach:kavach /repos
+
 COPY --from=installer /app/ .
+
+USER kavach
 
 CMD ["npm", "start", "--workspace=@kavach/scraper"]

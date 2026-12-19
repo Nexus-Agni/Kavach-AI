@@ -20,4 +20,4 @@ WORKDIR /app
 COPY --from=installer /app/ .
 
 EXPOSE 5173
-CMD ["npm", "run", "dev", "--workspace=@kavach/webapp", "--", "--host"]
+CMD ["npm", "run", "preview", "--workspace=@kavach/webapp", "--", "--host", "--port", "5173"]
